@@ -197,6 +197,16 @@ the app's `lib/archive-kit/` and is driven from here via config.
 Importing into the production workspace is CI's job; this repo's job ends at
 a validated config.
 
+## Mirror of what's published on Sail Scoring
+
+`.github/workflows/mirror-published.yml` copies what the `ksc` workspace
+publishes on Sail Scoring into `published/` once a day: each page as stored,
+and its `.sailscoring.json` data file, laid out as below `/p/ksc/`, with a
+`manifest.json` of every publication. It leaves out the as-published series,
+whose source is already here, and keeps the files of anything later taken down.
+Nothing in `published/` is edited by hand or ingested. The app's
+`docs/design/as-published-archives.md` describes the job.
+
 ## Licensing
 
 - **Code** — `scripts/`: [MIT](LICENSE).
@@ -205,6 +215,8 @@ a validated config.
   `SOURCES.md`, `CLARIFICATIONS.md`: [CC0 1.0](LICENSE-DATA). These are
   extractions of published facts (event names, seasons, structure), and facts
   are not copyrightable.
+- **Mirrored results** — `published/`: **not covered by either license**, for
+  the same reason as the source pages.
 - **Source pages** — the verbatim captures under `sources/`: **not covered by
   either license.** These are results published by Killaloe Sailing Club
   (hosted by Sailwave), included only for reproducibility. All rights remain
